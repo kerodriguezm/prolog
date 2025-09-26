@@ -155,7 +155,7 @@ Las consultas muestran distintos escenarios:
 En conjunto, este ejercicio ejemplifica cómo Prolog no solo puede almacenar relaciones, sino también razonar de manera declarativa sobre grafos, encontrando rutas y evaluando condiciones sin necesidad de algoritmos imperativos tradicionales.
 ---
 
-## 📌 Ejercicio 3 – Backtracking en grafos (Video 8)
+## 📌 Ejercicio 3 – Backtracking en grafos
 
 Este ejercicio proviene del **Video 8 de Backtracking** y muestra cómo Prolog aplica recursividad y backtracking para explorar rutas en un grafo **sin costos**.  
 
@@ -189,6 +189,57 @@ Las consultas realizadas muestran cómo Prolog responde:
 	•	En cambio, cuando se consulta si hay un camino entre a y h, devuelve false, ya que no existe ninguna secuencia de conexiones que lo haga posible con la base de conocimiento definida.
 
 En conclusión, este ejercicio ilustra cómo Prolog maneja el backtracking de manera automática: prueba primero las conexiones directas, y si no las encuentra, retrocede (backtrack) para evaluar conexiones alternativas a través de otros nodos. Esto permite explorar caminos en grafos de manera declarativa, sin necesidad de algoritmos imperativos explícitos.
+
+## 📌 Ejercicio 4 – gauss
+
+El objetivo de este ejercicio es implementar la serie de Gauss en Prolog utilizando un caso base y una cláusula recursiva. La idea es calcular la suma de los primeros N números naturales (1 + 2 + 3 + … + N).
+
+```prolog
+% Caso base
+suma(0,0).
+
+% Regla recursiva
+suma(N,R) :-
+    A is N-1,
+    suma(A,Ra),
+    R is N + Ra.
+```
+**Consulta:**
+```prolog
+?- suma(4,Resultado).
+```
+**Resultado:**
+```prolog
+Resultado = 10.
+```
+
+**Consulta:**
+```prolog
+?- suma(8,Resultado).
+```
+**Resultado:**
+```prolog
+Resultado = 36.
+```
+
+**proceso:**
+Este programa define el cálculo de la suma de forma recursiva:
+	•	El caso base indica que la suma de 0 es 0.
+	•	La regla recursiva indica que la suma de N es N más la suma de los números anteriores (N-1).
+
+Cuando se consulta, por ejemplo, suma(4,R), Prolog construye un árbol de resolución SLD:
+	1.	Llama a suma(4,R).
+	2.	Lo transforma en R = 4 + Ra, con la submeta suma(3,Ra).
+	3.	Repite el proceso hasta llegar al caso base suma(0,0).
+	4.	Luego, en la evaluación hacia atrás, calcula:
+	•	Ra3 = 1
+	•	Ra2 = 3
+	•	Ra = 6
+	•	R = 10.
+
+De forma análoga, para suma(8,R) se concluye que R = 36.
+
+Este ejercicio ejemplifica cómo Prolog puede resolver problemas matemáticos recursivos de manera declarativa. La combinación del caso base y la expansión recursiva junto con la resolución hacia atrás (backtracking) permite que el intérprete construya y evalúe paso a paso la solución, sin necesidad de escribir un algoritmo iterativo tradicional.
 
 ## 🚀 Ejecución
 
